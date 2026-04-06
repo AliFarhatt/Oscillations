@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mechanical Oscillations — Grade 12 Physics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMath()"></script>
+
+<style>
+:root {
+  --ink:       #1a1a2e;
+  --ink2:      #2d2d4e;
+  --paper:     #fafaf7;
+  --cream:     #f4f0e8;
+  --gold:      #b8860b;
+  --gold-lt:   #e8d48b;
+  --accent:    #8b1a1a;
+  --accent2:   #1a5276;
+  --rule:      #c8bfa8;
+  --formula-bg:#f0ece0;
+  --torsion:   #7b3f00;
+  --compound:  #1a5276;
+  --simple:    #1a6b3c;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #2a2a3e;
+  font-family: 'Source Serif 4', Georgia, serif;
+  overflow: hidden;
+}
+
+/* ── Deck wrapper ── */
+#deck {
+  width: 100vw; height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+
+/* ── Slide frame ── */
+.slide-frame {
+  width: min(1100px, 96vw);
+  height: min(680px, 92vh);
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.55);
+  position: relative;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+}
+.slide-frame.active { display: flex; }
+
+/* ── Top rule stripe ── */
+.slide-frame::before {
+  content:'';
+  display:block;
+  height: 5px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--accent2) 50%, var(--accent) 100%);
+}
+
+/* ── Section label ── */
+.section-tag {
+  position: absolute; top: 16px; right: 26px;
+  font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rule);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Slide content area ── */
+.slide-body {
+  flex: 1;
+  padding: 32px 52px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Typography ── */
+h1.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+h2.slide-h {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--rule);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink2);
+  margin-top: 8px;
+}
+p, li {
+  font-size: .96rem;
+  line-height: 1.75;
+  color: var(--ink2);
+}
+ul, ol { padding-left: 1.5rem; }
+li { margin-bottom: 2px; }
+strong { color: var(--ink); }
+
+/* ── Formula boxes ── */
+.formula-box {
+  background: var(--formula-bg);
+  border-left: 4px solid var(--gold);
+  border-radius: 2px;
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 1.05rem;
+  margin: 4px 0;
+}
+.formula-box.result {
+  border-left-color: var(--accent);
+  background: #f9ebe8;
+}
+.formula-box.torsion-box { border-left-color: var(--torsion); background: #fdf0e0; }
+.formula-box.compound-box { border-left-color: var(--compound); background: #eaf2fb; }
+.formula-box.simple-box { border-left-color: var(--simple); background: #e8f8ef; }
+
+/* ── Two-column layout ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ── Info cards ── */
+.card {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+.card.torsion { border-top: 3px solid var(--torsion); }
+.card.compound { border-top: 3px solid var(--compound); }
+.card.simple   { border-top: 3px solid var(--simple); }
+
+/* ── Image placeholder ── */
+.img-placeholder {
+  background: var(--cream);
+  border: 2px dashed var(--rule);
+  border-radius: 4px;
+  padding: 18px 14px;
+  text-align: center;
+  color: #888;
+  font-size: .82rem;
+  font-style: italic;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 110px;
+}
+.img-placeholder svg { opacity: .35; }
+
+/* ── Derivation step ── */
+.step {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 4px 0;
+}
+.step-num {
+  min-width: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── Highlight note ── */
+.note {
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 3px;
+  padding: 8px 14px;
+  font-size: .88rem;
+  color: #5d4037;
+}
+.note.warning { background: #fbe9e7; border-color: #ffab91; color: #bf360c; }
+
+/* ── Comparison table ── */
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+.cmp-table th {
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 10px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: .85rem;
+  text-align: left;
+}
+.cmp-table th:nth-child(2) { background: var(--torsion); }
+.cmp-table th:nth-child(3) { background: var(--compound); }
+.cmp-table th:nth-child(4) { background: var(--simple); }
+.cmp-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.cmp-table tr:nth-child(even) td { background: var(--cream); }
+
+/* ── SVG diagrams ── */
+.diagram-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+/* ── Objective items ── */
+.obj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.obj-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--cream);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+.obj-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* ── Title slide specific ── */
+.title-slide { background: var(--ink) !important; }
+.title-slide::before { height: 6px; }
+.title-slide .section-tag { color: #555; }
+.title-slide .slide-body {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+}
+.title-slide h1.title { color: #f0ede0; font-size: 2.8rem; }
+.title-slide .subtitle {
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.05rem;
+  color: var(--gold-lt);
+  letter-spacing: .04em;
+}
+.title-slide .meta {
+  font-size: .85rem;
+  color: #888;
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.title-slide .gold-rule {
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* ── Navigation bar ── */
+#nav {
+  width: min(1100px, 96vw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 0;
+}
+.nav-btn {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #ddd;
+  padding: 7px 22px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: 'Source Serif 4', serif;
+  font-size: .88rem;
+  transition: background .2s, color .2s;
+  letter-spacing: .04em;
+}
+.nav-btn:hover { background: rgba(255,255,255,.22); color: #fff; }
+.nav-btn:disabled { opacity: .3; cursor: default; }
+
+#slide-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem;
+  color: #aaa;
+  letter-spacing: .06em;
+}
+
+/* Progress dots */
+#progress {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 400px;
+}
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.dot.active { background: var(--gold-lt); transform: scale(1.3); }
+.dot:hover { background: rgba(255,255,255,.5); }
+
+/* scrollbar styling */
+.slide-body::-webkit-scrollbar { width: 5px; }
+.slide-body::-webkit-scrollbar-track { background: transparent; }
+.slide-body::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+
+/* ── Section divider slides ── */
+.section-divider { background: var(--cream) !important; }
+.section-divider .slide-body {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.section-divider .section-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  opacity: .08;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-60%);
+  pointer-events: none;
+}
+.section-divider h2.slide-h {
+  border: none;
+  font-size: 2.2rem;
+  text-align: center;
+}
+.section-bar {
+  height: 4px;
+  width: 80px;
+  border-radius: 2px;
+  margin: 8px auto;
+}
+
+/* Symbol definition table */
+.sym-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.sym-table td { padding: 4px 10px; border-bottom: 1px solid #eee; }
+.sym-table td:first-child { font-family: 'JetBrains Mono', monospace; font-weight: 500; color: var(--accent2); width: 120px; }
+
+/* Inline callout */
+.callout {
+  display: inline-block;
+  background: var(--gold-lt);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: .88rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 1 — TITLE                                     ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame title-slide active" id="s1">
+  <span class="section-tag">Lebanese Curriculum · Grade 12 Physics</span>
+  <div class="slide-body">
+    <div class="gold-rule"></div>
+    <h1 class="title">Mechanical<br/>Oscillations</h1>
+    <p class="subtitle">Torsion Pendulum &nbsp;·&nbsp; Compound Pendulum &nbsp;·&nbsp; Simple Pendulum</p>
+    <p style="color:#aaa;font-size:.9rem;margin-top:8px;max-width:520px;line-height:1.6">
+      A rigorous exploration of three fundamental oscillating systems — from physical definitions through mathematical derivations to real-world applications.
+    </p>
+    <div class="gold-rule" style="margin-top:16px"></div>
+    <p class="meta">Unit: Mechanical Oscillations &amp; Simple Harmonic Motion</p>
+
+    <!-- decorative SVG pendulum -->
+    <svg style="position:absolute;right:60px;bottom:40px;opacity:.18" width="140" height="200" viewBox="0 0 140 200">
+      <line x1="70" y1="10" x2="70" y2="130" stroke="#e8d48b" stroke-width="2"/>
+      <circle cx="70" cy="150" r="22" fill="none" stroke="#e8d48b" stroke-width="2.5"/>
+      <line x1="20" y1="10" x2="120" y2="10" stroke="#e8d48b" stroke-width="3"/>
+      <!-- small arcs suggesting oscillation -->
+      <path d="M 45 150 Q 50 115 70 110" fill="none" stroke="#e8d48b" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <path d="M 95 150 Q 90 115 70 110" fill="none" stroke="#e8d48b" stroke-width="1.2" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 2 — LEARNING OBJECTIVES                       ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s2">
+  <span class="section-tag">Introduction</span>
+  <div class="slide-body">
+    <h2 class="slide-h">Learning Objectives</h2>
+    <p style="color:#777;font-size:.88rem">By the end of this lesson you will be able to:</p>
+    <div class="obj-grid">
+      <div class="obj-item"><span class="obj-icon">🎯</span><span>Define mechanical oscillation and identify the restoring effect in each pendulum type.</span></div>
+      <div class="obj-item"><span class="obj-icon">📐</span><span>Derive the governing differential equation for each of the three pendulums from first principles.</span></div>
+      <div class="obj-item"><span class="obj-icon">✏️</span><span>Solve the linearised SHM equation and write the full time equation of motion.</span></div>
+      <div class="obj-item"><span class="obj-icon">⏱</span><span>Express the period \(T\), angular frequency \(\omega\), and frequency \(f\) for each system.</span></div>
+      <div class="obj-item"><span class="obj-icon">⚠️</span><span>State the small-angle approximation, apply it correctly, and recognise its limitations.</span></div>
+      <div class="obj-item"><span class="obj-icon">🔄</span><span>Compare the three pendulums in a structured table and give real-life examples of each.</span></div>
+    </div>
+    <div class="note">
+      <strong>Key symbols used throughout:</strong>&ensp;
+      \(\theta\) = angular displacement,&nbsp; \(I\) = moment of inertia,&nbsp; \(C\) = torsional constant,&nbsp; \(m\) = mass,&nbsp; \(g\) = gravitational acceleration,&nbsp; \(l\) = string length,&nbsp; \(d\) = pivot-to-CM distance.
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 3 — WHAT IS MECHANICAL OSCILLATION?          ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s3">
+  <span class="section-tag">Introduction</span>
+  <div class="slide-body">
+    <h2 class="slide-h">What Is Mechanical Oscillation?</h2>
+    <div class="two-col" style="gap:28px">
+      <div>
+        <h3>Definition</h3>
+        <p>A <strong>mechanical oscillation</strong> is a periodic back-and-forth motion of a physical system about a fixed <em>equilibrium position</em>, driven by a <strong>restoring effect</strong> that always acts toward equilibrium.</p>
+
+        <h3 style="margin-top:14px">Conditions for oscillatory motion</h3>
+        <ul>
+          <li>The system must have an <strong>equilibrium position</strong>.</li>
+          <li>A <strong>restoring force or torque</strong> must oppose every displacement from equilibrium.</li>
+          <li>The system must possess <strong>inertia</strong> (mass or moment of inertia) so that it overshoots equilibrium.</li>
+        </ul>
+
+        <h3 style="margin-top:14px">Link to Simple Harmonic Motion (SHM)</h3>
+        <p>If the restoring effect is <em>proportional</em> to displacement, the resulting motion is <strong>Simple Harmonic Motion (SHM)</strong> — the simplest and most important oscillatory motion in physics.</p>
+        <div class="formula-box" style="margin-top:8px">
+          \[\text{SHM condition: } F_{\text{restore}} = -k\,x \quad \text{or} \quad \tau_{\text{restore}} = -C\,\theta\]
+        </div>
+      </div>
+      <div>
+        <div class="note">
+          <strong>Important distinction:</strong> Not all mechanical oscillations are SHM.<br/><br/>
+          For pendulums, the restoring force/torque involves \(\sin\theta\), which is <em>not</em> proportional to \(\theta\) in general. SHM arises only after the <strong>small-angle approximation</strong> \(\sin\theta \approx \theta\) is applied.
+        </div>
+        <div class="img-placeholder" style="margin-top:14px;min-height:180px">
+          <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="#aaa" stroke-width="2"/><path d="M 30 30 L 30 5" stroke="#aaa" stroke-width="2"/><path d="M 30 30 L 52 42" stroke="#aaa" stroke-width="2"/><path d="M 8 42 Q 30 10 52 42" fill="none" stroke="#aaa" stroke-width="1.5" stroke-dasharray="4,3"/></svg>
+          <span><strong>[Placeholder image]</strong><br/>A generic oscillating pendulum swinging between two extreme positions, with the equilibrium position and displacement angle θ labelled. Show the restoring torque direction with a curved arrow.</span>
+        </div>
+        <div class="note" style="margin-top:12px">
+          <strong>Energy perspective:</strong> In any oscillation, energy is continuously exchanged between <em>kinetic energy</em> (maximum at equilibrium) and <em>potential energy</em> (maximum at extremes).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION DIVIDER: TORSION PENDULUM                     -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="slide-frame section-divider" id="s4">
+  <span class="section-tag">Section I</span>
+  <div class="slide-body">
+    <span class="section-number" style="color:var(--torsion)">I</span>
+    <div style="text-align:center">
+      <div class="section-bar" style="background:var(--torsion)"></div>
+      <h2 class="slide-h" style="color:var(--torsion);margin-top:12px">The Torsion Pendulum</h2>
+      <div class="section-bar" style="background:var(--torsion)"></div>
+      <p style="margin-top:16px;color:#555;max-width:500px">Definition · Physical description · Derivation · Equation of motion · Period · Real-life examples</p>
+    </div>
+    <!-- decorative SVG -->
+    <svg style="position:absolute;right:60px;bottom:50px;opacity:.15" width="90" height="160" viewBox="0 0 90 160">
+      <line x1="45" y1="5" x2="45" y2="60" stroke="#7b3f00" stroke-width="2.5"/>
+      <ellipse cx="45" cy="100" rx="40" ry="12" fill="none" stroke="#7b3f00" stroke-width="2"/>
+      <line x1="5" y1="100" x2="85" y2="100" stroke="#7b3f00" stroke-width="2"/>
+      <!-- twist arcs -->
+      <path d="M 45 40 Q 62 50 45 60" fill="none" stroke="#7b3f00" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <path d="M 45 40 Q 28 50 45 60" fill="none" stroke="#7b3f00" stroke-width="1.5" stroke-dasharray="3,2"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 5 — TORSION: DEFINITION & DESCRIPTION        ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s5">
+  <span class="section-tag">Torsion Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--torsion)">Torsion Pendulum — Definition &amp; Physical Description</h2>
+    <div class="two-col">
+      <div>
+        <h3>Definition</h3>
+        <p>A <strong>torsion pendulum</strong> is a rigid body (such as a disk, rod, or plate) suspended from a fixed support by a thin, elastic wire or rod. When the body is rotated about the vertical axis and released, the twisted wire exerts a restoring torque, causing the body to oscillate rotationally about that axis.</p>
+
+        <h3 style="margin-top:12px">Identifying the key quantities</h3>
+        <table class="sym-table">
+          <tr><td>\(\theta\)</td><td>Angular displacement from equilibrium (radians)</td></tr>
+          <tr><td>\(I\)</td><td>Moment of inertia of the body about the wire axis</td></tr>
+          <tr><td>\(C\)</td><td>Torsional constant of the wire (N·m/rad)</td></tr>
+          <tr><td>\(\tau\)</td><td>Restoring torque exerted by the twisted wire</td></tr>
+          <tr><td>\(\alpha\)</td><td>Angular acceleration \(= \ddot{\theta}\)</td></tr>
+        </table>
+
+        <h3 style="margin-top:12px">Equilibrium &amp; displacement</h3>
+        <p>The system is in equilibrium when \(\theta = 0\) (wire untwisted). A displacement \(\theta\) twists the wire, which then exerts a torque opposing the twist.</p>
+
+        <div class="note" style="margin-top:8px">
+          Unlike pendulums involving gravity, the torsion pendulum's restoring torque is <strong>exactly proportional</strong> to \(\theta\) — so its motion is <em>exact</em> SHM, with no small-angle approximation needed!
+        </div>
+      </div>
+      <div>
+        <div class="img-placeholder" style="min-height:200px">
+          <svg width="70" height="110" viewBox="0 0 70 110"><line x1="35" y1="0" x2="35" y2="38" stroke="#999" stroke-width="2.5"/><path d="M 35 38 Q 42 48 35 58 Q 28 68 35 78" fill="none" stroke="#999" stroke-width="2.5"/><ellipse cx="35" cy="90" rx="30" ry="10" fill="#ddd" stroke="#999" stroke-width="2"/><text x="35" y="93" text-anchor="middle" font-size="8" fill="#888">Disk / Body</text><line x1="5" y1="0" x2="65" y2="0" stroke="#999" stroke-width="3"/></svg>
+          <strong>[Placeholder image]</strong><br/>A rigid disk (or rod) suspended vertically by a thin elastic wire from a fixed horizontal support. The disk is shown rotated by angle θ, with the wire visibly twisted. Label: wire, disk, θ, axis of rotation.
+        </div>
+        <div class="img-placeholder" style="margin-top:14px;min-height:120px">
+          <svg width="50" height="60" viewBox="0 0 50 60"><rect x="5" y="5" width="40" height="50" rx="3" fill="none" stroke="#999" stroke-width="2"/><line x1="25" y1="0" x2="25" y2="5" stroke="#999" stroke-width="2"/><text x="25" y="35" text-anchor="middle" font-size="8" fill="#888">Torsion</text><text x="25" y="45" text-anchor="middle" font-size="8" fill="#888">Balance</text></svg>
+          <strong>[Placeholder image]</strong><br/>A Cavendish torsion balance: two small lead balls on a rod suspended by a fine wire, used to measure the gravitational constant G.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 6 — TORSION: RESTORING TORQUE & POTENTIAL E  ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s6">
+  <span class="section-tag">Torsion Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--torsion)">Restoring Torque &amp; Potential Energy</h2>
+    <div class="two-col">
+      <div>
+        <h3>Restoring torque law</h3>
+        <p>Experiment shows that for an elastic wire twisted by angle \(\theta\), the restoring torque is directly proportional to \(\theta\):</p>
+        <div class="formula-box torsion-box">
+          \[\tau = -C\,\theta\]
+        </div>
+        <p>where \(C > 0\) is the <strong>torsional constant</strong> (units: N·m·rad\(^{-1}\)). The negative sign indicates the torque opposes the displacement (restoring character).</p>
+        <p>This is the <em>rotational analogue</em> of Hooke's Law: \(F = -kx\).</p>
+
+        <h3 style="margin-top:14px">Derivation of elastic potential energy</h3>
+        <p>The work done <em>against</em> the restoring torque when twisting from \(0\) to \(\theta\) is stored as elastic potential energy \(E_p\).</p>
+        <p>An infinitesimal twist \(d\theta'\) requires work:</p>
+        <div class="formula-box torsion-box">
+          \[dE_p = -\tau\,d\theta' = C\,\theta'\,d\theta'\]
+        </div>
+        <p>Integrating from \(0\) to \(\theta\):</p>
+        <div class="formula-box torsion-box">
+          \[E_p = \int_0^{\theta} C\,\theta'\,d\theta' = \frac{1}{2}C\,\theta^2\]
+        </div>
+        <div class="note" style="margin-top:8px">
+          Analogous to the elastic potential energy of a spring: \(E_p = \frac{1}{2}kx^2\).
+        </div>
+      </div>
+      <div>
+        <h3>Energy summary</h3>
+        <p>At any instant during oscillation:</p>
+        <div class="formula-box torsion-box">
+          \[E_k = \tfrac{1}{2}I\dot{\theta}^2 \qquad E_p = \tfrac{1}{2}C\theta^2\]
+        </div>
+        <div class="formula-box torsion-box">
+          \[E_{\text{total}} = \tfrac{1}{2}I\dot{\theta}^2 + \tfrac{1}{2}C\theta^2 = \text{const.}\]
+        </div>
+        <!-- energy diagram SVG -->
+        <div class="diagram-wrap" style="margin-top:12px">
+          <svg width="260" height="120" viewBox="0 0 260 120">
+            <!-- axes -->
+            <line x1="20" y1="100" x2="240" y2="100" stroke="#aaa" stroke-width="1.5"/>
+            <line x1="20" y1="10" x2="20" y2="100" stroke="#aaa" stroke-width="1.5"/>
+            <text x="130" y="115" text-anchor="middle" font-size="11" fill="#888">θ</text>
+            <text x="12" y="60" text-anchor="middle" font-size="11" fill="#888" transform="rotate(-90,12,60)">E</text>
+            <!-- Ep parabola -->
+            <path d="M 20,100 Q 130,10 240,100" fill="none" stroke="#7b3f00" stroke-width="2"/>
+            <text x="200" y="52" font-size="10" fill="#7b3f00">E_p = ½Cθ²</text>
+            <!-- Ek inverted parabola -->
+            <path d="M 20,10 Q 130,100 240,10" fill="none" stroke="#1a5276" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="36" y="28" font-size="10" fill="#1a5276">E_k</text>
+            <!-- total -->
+            <line x1="20" y1="55" x2="240" y2="55" stroke="#888" stroke-width="1.5" stroke-dasharray="8,3"/>
+            <text x="244" y="58" font-size="10" fill="#888">E_total</text>
+          </svg>
+        </div>
+        <p style="font-size:.82rem;color:#777;text-align:center">Fig.: Variation of \(E_k\) and \(E_p\) with \(\theta\) during torsional oscillation</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 7 — TORSION: EQUATION OF MOTION & SOLUTION   ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s7">
+  <span class="section-tag">Torsion Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--torsion)">Equation of Motion &amp; Solution</h2>
+    <div class="two-col">
+      <div>
+        <h3>Derivation from rotational dynamics</h3>
+        <p>Apply Newton's second law for rotation (net torque = \(I\,\alpha\)):</p>
+        <div class="step"><span class="step-num">①</span><span>\(\displaystyle\sum \tau = I\,\ddot{\theta}\)</span></div>
+        <div class="step"><span class="step-num">②</span><span>The only torque is the restoring torque: \(\tau = -C\theta\)</span></div>
+        <div class="step"><span class="step-num">③</span><span>Substitute:</span></div>
+        <div class="formula-box torsion-box">
+          \[I\,\ddot{\theta} = -C\,\theta\]
+        </div>
+        <div class="formula-box torsion-box result">
+          \[\ddot{\theta} + \frac{C}{I}\,\theta = 0\]
+        </div>
+        <p>This is the <strong>standard SHM differential equation</strong> in angular form. No approximation needed — it is exact for all amplitudes (within the elastic limit of the wire).</p>
+
+        <h3 style="margin-top:12px">Solution</h3>
+        <p>The general solution is:</p>
+        <div class="formula-box torsion-box">
+          \[\theta(t) = \theta_m\cos(\omega t + \varphi)\]
+        </div>
+      </div>
+      <div>
+        <h3>Angular frequency, period &amp; frequency</h3>
+        <div class="formula-box torsion-box">
+          \[\omega = \sqrt{\dfrac{C}{I}} \quad \text{(rad/s)}\]
+        </div>
+        <div class="formula-box torsion-box result">
+          \[T = \frac{2\pi}{\omega} = 2\pi\sqrt{\dfrac{I}{C}}\]
+        </div>
+        <div class="formula-box torsion-box">
+          \[f = \frac{1}{T} = \frac{1}{2\pi}\sqrt{\dfrac{C}{I}}\]
+        </div>
+
+        <h3 style="margin-top:10px">Meaning of constants</h3>
+        <table class="sym-table">
+          <tr><td>\(\theta_m\)</td><td>Maximum angular displacement (amplitude)</td></tr>
+          <tr><td>\(\varphi\)</td><td>Initial phase, determined by initial conditions</td></tr>
+          <tr><td>\(\omega\)</td><td>Angular frequency of oscillation</td></tr>
+        </table>
+
+        <div class="note" style="margin-top:10px">
+          <strong>Key insight:</strong> \(T = 2\pi\sqrt{I/C}\). A larger moment of inertia <em>slows</em> the oscillation; a stiffer wire (larger \(C\)) <em>speeds</em> it up. Period is <strong>independent of amplitude</strong> (exact SHM).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 8 — TORSION: REAL-LIFE EXAMPLES              ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s8">
+  <span class="section-tag">Torsion Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--torsion)">Real-Life Examples &amp; Applications</h2>
+    <div class="three-col">
+      <div class="card torsion">
+        <h3>⚖️ Cavendish Torsion Balance</h3>
+        <p>Henry Cavendish used a torsion balance (1798) to measure the gravitational constant \(G\). Two small masses on a rod are attracted by two large masses; the tiny angular deflection is measured from the period of oscillation.</p>
+      </div>
+      <div class="card torsion">
+        <h3>🕰 Torsional Clock Mechanism</h3>
+        <p>Many "anniversary clocks" (400-day clocks) use a suspended disk or set of balls that oscillates torsionally. The very long period (seconds to minutes per oscillation) requires winding only once a year.</p>
+      </div>
+      <div class="card torsion">
+        <h3>🔬 Galvanometer</h3>
+        <p>In a galvanometer, a current-carrying coil is suspended by a thin torsion wire in a magnetic field. The deflection angle is proportional to current, exploiting the linear \(\tau = -C\theta\) relationship.</p>
+      </div>
+      <div class="card torsion">
+        <h3>🏗 Seismometer</h3>
+        <p>Some seismographs use torsional oscillators to detect horizontal ground motion. The inertia of the suspended mass resists the twist, converting seismic waves into measurable angular displacements.</p>
+      </div>
+      <div class="card torsion">
+        <h3>📏 Material Testing</h3>
+        <p>Torsional pendulum testing machines measure the shear modulus of thin wires, polymer films, and fibres by observing the period of torsional oscillation of a known mass.</p>
+      </div>
+      <div class="card torsion">
+        <h3>🌍 Eötvös Torsion Balance</h3>
+        <p>Loránd Eötvös used a refined torsion balance to demonstrate the equivalence of gravitational and inertial mass — a precursor to Einstein's Equivalence Principle.</p>
+      </div>
+    </div>
+    <div class="img-placeholder" style="min-height:80px;margin-top:10px">
+      <strong>[Placeholder image]</strong> &nbsp; A 400-day anniversary clock showing the suspended rotating disk (torsion pendulum) visible through the glass dome, with the twisted suspension spring labelled.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION DIVIDER: COMPOUND PENDULUM                    -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="slide-frame section-divider" id="s9">
+  <span class="section-tag">Section II</span>
+  <div class="slide-body">
+    <span class="section-number" style="color:var(--compound)">II</span>
+    <div style="text-align:center">
+      <div class="section-bar" style="background:var(--compound)"></div>
+      <h2 class="slide-h" style="color:var(--compound);margin-top:12px">The Compound Pendulum</h2>
+      <div class="section-bar" style="background:var(--compound)"></div>
+      <p style="margin-top:16px;color:#555;max-width:500px">Definition · Physical description · Derivation · Exact &amp; linearised equations · Period · Small-angle limit · Examples</p>
+    </div>
+    <svg style="position:absolute;right:60px;bottom:50px;opacity:.15" width="80" height="180" viewBox="0 0 80 180">
+      <circle cx="40" cy="10" r="6" fill="#1a5276"/>
+      <rect x="30" y="10" width="20" height="130" rx="4" fill="none" stroke="#1a5276" stroke-width="2"/>
+      <circle cx="40" cy="75" r="5" fill="#1a5276" opacity=".5"/>
+      <line x1="10" y1="10" x2="70" y2="10" stroke="#1a5276" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 10 — COMPOUND: DEFINITION & DESCRIPTION      ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s10">
+  <span class="section-tag">Compound Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--compound)">Compound Pendulum — Definition &amp; Physical Description</h2>
+    <div class="two-col">
+      <div>
+        <h3>Definition</h3>
+        <p>A <strong>compound pendulum</strong> (also called a <em>physical pendulum</em>) is any <strong>rigid body</strong> that can oscillate freely about a fixed horizontal axis that does <em>not</em> pass through the body's centre of mass (CM).</p>
+        <p style="margin-top:6px">Unlike the simple pendulum (which idealises the mass as a point), the compound pendulum accounts for the <strong>distribution of mass</strong> throughout the body.</p>
+
+        <h3 style="margin-top:12px">Key quantities</h3>
+        <table class="sym-table">
+          <tr><td>\(O\)</td><td>Pivot point (fixed axis of rotation)</td></tr>
+          <tr><td>\(G\)</td><td>Centre of mass of the rigid body</td></tr>
+          <tr><td>\(d\)</td><td>Distance from pivot \(O\) to centre of mass \(G\)</td></tr>
+          <tr><td>\(m\)</td><td>Total mass of the body</td></tr>
+          <tr><td>\(I_O\)</td><td>Moment of inertia about pivot axis \(O\)</td></tr>
+          <tr><td>\(\theta\)</td><td>Angle between the line \(OG\) and the vertical</td></tr>
+        </table>
+
+        <h3 style="margin-top:12px">Equilibrium</h3>
+        <p>Equilibrium occurs when \(\theta = 0\), i.e. when \(G\) hangs directly below \(O\). At this position, the weight acts through \(O\) and exerts zero torque.</p>
+      </div>
+      <div>
+        <div class="img-placeholder" style="min-height:220px">
+          <svg width="70" height="180" viewBox="0 0 70 180">
+            <line x1="10" y1="10" x2="60" y2="10" stroke="#aaa" stroke-width="3"/>
+            <circle cx="35" cy="10" r="5" fill="#1a5276"/>
+            <!-- pendulum rod tilted -->
+            <line x1="35" y1="10" x2="55" y2="130" stroke="#1a5276" stroke-width="3"/>
+            <!-- CM -->
+            <circle cx="47" cy="73" r="6" fill="#1a5276" opacity=".6"/>
+            <text x="55" y="77" font-size="9" fill="#1a5276">G</text>
+            <!-- vertical reference -->
+            <line x1="35" y1="10" x2="35" y2="130" stroke="#aaa" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- angle arc -->
+            <path d="M 35 40 Q 42 43 40 52" fill="none" stroke="#888" stroke-width="1.5"/>
+            <text x="43" y="46" font-size="9" fill="#888">θ</text>
+            <!-- weight arrow -->
+            <line x1="47" y1="73" x2="47" y2="105" stroke="#c0392b" stroke-width="1.5" marker-end="url(#ar)"/>
+            <text x="50" y="100" font-size="9" fill="#c0392b">mg</text>
+            <defs><marker id="ar" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto"><path d="M 0 0 L 5 2.5 L 0 5 Z" fill="#c0392b"/></marker></defs>
+            <text x="35" y="10" text-anchor="middle" dy="-4" font-size="9" fill="#1a5276">O</text>
+          </svg>
+          <strong>[Placeholder image]</strong><br/>A rigid bar (compound pendulum) hinged at pivot O. Label: O (pivot), G (centre of mass), d (distance OG), θ (displacement angle), mg (weight acting downward at G), restoring torque direction.
+        </div>
+        <div class="note" style="margin-top:10px">
+          <strong>Parallel Axis Theorem:</strong> If \(I_G\) is the moment of inertia about the CM, then: \(I_O = I_G + md^2\)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 11 — COMPOUND: DERIVATION OF EQUATION        ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s11">
+  <span class="section-tag">Compound Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--compound)">Derivation of the Equation of Motion</h2>
+    <div class="two-col">
+      <div>
+        <h3>Step 1 — Identify the restoring torque</h3>
+        <p>When the body is displaced by angle \(\theta\), its weight \(mg\) acts vertically downward at the centre of mass \(G\). The perpendicular distance from pivot \(O\) to the line of action of \(mg\) is \(d\sin\theta\).</p>
+        <p>The restoring torque about \(O\) is:</p>
+        <div class="formula-box compound-box">
+          \[\tau = -mgd\sin\theta\]
+        </div>
+        <p>The negative sign confirms the torque opposes the displacement.</p>
+
+        <h3 style="margin-top:12px">Step 2 — Apply rotational second law</h3>
+        <div class="step"><span class="step-num">①</span><span>\(\displaystyle\sum\tau = I_O\,\ddot{\theta}\)</span></div>
+        <div class="step"><span class="step-num">②</span><span>Substitute the restoring torque:</span></div>
+        <div class="formula-box compound-box">
+          \[I_O\,\ddot{\theta} = -mgd\sin\theta\]
+        </div>
+        <div class="formula-box compound-box result">
+          \[\ddot{\theta} + \frac{mgd}{I_O}\sin\theta = 0 \quad \text{(Exact, nonlinear)}\]
+        </div>
+        <div class="note warning" style="margin-top:8px">
+          This exact equation is <strong>nonlinear</strong> (due to \(\sin\theta\)) and has no simple closed-form solution. It does <em>not</em> describe exact SHM.
+        </div>
+      </div>
+      <div>
+        <h3>Step 3 — Small-angle approximation</h3>
+        <p>For small oscillations (\(\theta \ll 1\) rad, i.e. \(\theta \lesssim 10°\)):</p>
+        <div class="formula-box compound-box">
+          \[\sin\theta \approx \theta\]
+        </div>
+        <p>Substituting:</p>
+        <div class="formula-box compound-box result">
+          \[I_O\,\ddot{\theta} + mgd\,\theta = 0\]
+        </div>
+        <p>Dividing by \(I_O\):</p>
+        <div class="formula-box compound-box result">
+          \[\ddot{\theta} + \frac{mgd}{I_O}\,\theta = 0 \quad \text{(Linearised SHM)}\]
+        </div>
+
+        <h3 style="margin-top:12px">Step 4 — Solution</h3>
+        <div class="formula-box compound-box">
+          \[\theta(t) = \theta_m\cos(\omega t + \varphi)\]
+        </div>
+        <div class="formula-box compound-box result">
+          \[\omega = \sqrt{\dfrac{mgd}{I_O}} \qquad T = 2\pi\sqrt{\dfrac{I_O}{mgd}}\]
+        </div>
+        <div class="note" style="margin-top:6px">
+          <strong>Note:</strong> This result is valid only for small amplitudes. For large amplitudes, the period increases and the motion is no longer simple harmonic.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 12 — COMPOUND: EXAMPLES & NOTES              ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s12">
+  <span class="section-tag">Compound Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--compound)">Real-Life Examples, Applications &amp; Notes</h2>
+    <div class="two-col">
+      <div>
+        <h3>Real-life examples</h3>
+        <div class="card compound" style="margin-bottom:8px">
+          <strong>🚪 Door closer</strong><br/>A fire-door attached to a spring closer swings about its hinge — the distributed mass of the door (plus closer) makes it a compound pendulum for small oscillations.
+        </div>
+        <div class="card compound" style="margin-bottom:8px">
+          <strong>🕰 Grandfather clock rod</strong><br/>The swinging pendulum rod in a long-case clock is a rigid body, not a point mass. Its period is computed using \(T = 2\pi\sqrt{I_O/mgd}\).
+        </div>
+        <div class="card compound" style="margin-bottom:8px">
+          <strong>📏 Suspended rigid bar</strong><br/>A uniform metre rule pivoted at one end oscillates as a compound pendulum. For a uniform bar of length \(L\): \(I_O = \tfrac{1}{3}mL^2\), \(d = L/2\) → \(T = 2\pi\sqrt{2L/3g}\).
+        </div>
+        <div class="card compound">
+          <strong>🚦 Swinging signboard</strong><br/>A rigid advertising board suspended from one end, gently disturbed by wind, oscillates as a compound pendulum about its attachment point.
+        </div>
+      </div>
+      <div>
+        <div class="img-placeholder" style="min-height:130px">
+          <strong>[Placeholder image]</strong><br/>A uniform rigid bar (metre rule) pivoted at its top end, displaced by a small angle θ. Label: pivot O at top, CM (G) at centre, length L, distance d = L/2, weight mg acting downward.
+        </div>
+
+        <h3 style="margin-top:14px">Equivalent simple pendulum</h3>
+        <p>Any compound pendulum is equivalent to a simple pendulum of <strong>equivalent length</strong>:</p>
+        <div class="formula-box compound-box">
+          \[L_{\text{eq}} = \frac{I_O}{md} \qquad \Rightarrow \qquad T = 2\pi\sqrt{\frac{L_{\text{eq}}}{g}}\]
+        </div>
+        <p>This is useful: you can always reduce a compound pendulum to a "virtual" simple pendulum of length \(L_{\text{eq}}\).</p>
+
+        <div class="note warning" style="margin-top:10px">
+          <strong>Approximation limit:</strong> The period formula is accurate to within 1% for amplitudes \(\theta_m \leq 7°\). Beyond ~15°, the error grows noticeably. The exact period requires an elliptic integral.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION DIVIDER: SIMPLE PENDULUM                      -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="slide-frame section-divider" id="s13">
+  <span class="section-tag">Section III</span>
+  <div class="slide-body">
+    <span class="section-number" style="color:var(--simple)">III</span>
+    <div style="text-align:center">
+      <div class="section-bar" style="background:var(--simple)"></div>
+      <h2 class="slide-h" style="color:var(--simple);margin-top:12px">The Simple Pendulum</h2>
+      <div class="section-bar" style="background:var(--simple)"></div>
+      <p style="margin-top:16px;color:#555;max-width:500px">Definition · Forces analysis · Exact &amp; linearised equations · Period · Independence from mass · Small-angle limit · Examples</p>
+    </div>
+    <svg style="position:absolute;right:70px;bottom:50px;opacity:.15" width="80" height="180" viewBox="0 0 80 180">
+      <line x1="40" y1="5" x2="62" y2="120" stroke="#1a6b3c" stroke-width="2"/>
+      <circle cx="62" cy="130" r="12" fill="none" stroke="#1a6b3c" stroke-width="2"/>
+      <line x1="10" y1="5" x2="70" y2="5" stroke="#1a6b3c" stroke-width="2.5"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 14 — SIMPLE: DEFINITION & FORCES             ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s14">
+  <span class="section-tag">Simple Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--simple)">Simple Pendulum — Definition &amp; Force Analysis</h2>
+    <div class="two-col">
+      <div>
+        <h3>Definition</h3>
+        <p>A <strong>simple pendulum</strong> consists of a <em>point mass</em> (the bob) of mass \(m\) suspended by a <em>light, inextensible string</em> of length \(l\) from a fixed point. When displaced and released, it swings in a vertical plane.</p>
+
+        <h3 style="margin-top:12px">Idealisation conditions</h3>
+        <ul>
+          <li>The string is <strong>massless</strong> and does not stretch.</li>
+          <li>The bob is a <strong>point mass</strong> (all mass concentrated at one point).</li>
+          <li>Air resistance and friction at the pivot are <strong>neglected</strong>.</li>
+          <li>The motion is restricted to a <strong>single vertical plane</strong>.</li>
+        </ul>
+
+        <h3 style="margin-top:12px">Forces on the bob</h3>
+        <p>At displacement angle \(\theta\) from vertical, two forces act on the bob:</p>
+        <ul>
+          <li><strong>Tension \(T\)</strong> along the string (toward pivot) — does no work, causes centripetal acceleration.</li>
+          <li><strong>Weight \(mg\)</strong> vertically downward — has two components:<br/>
+            &emsp;— Radial: \(mg\cos\theta\) (along string, balanced by tension)<br/>
+            &emsp;— <strong>Tangential: \(mg\sin\theta\)</strong> (perpendicular to string — this is the restoring component)
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="img-placeholder" style="min-height:230px">
+          <svg width="80" height="180" viewBox="0 0 80 180">
+            <line x1="10" y1="10" x2="70" y2="10" stroke="#aaa" stroke-width="3"/>
+            <circle cx="40" cy="10" r="4" fill="#1a6b3c"/>
+            <text x="40" y="8" text-anchor="middle" font-size="8" fill="#aaa" dy="-2">O</text>
+            <!-- string -->
+            <line x1="40" y1="10" x2="60" y2="130" stroke="#1a6b3c" stroke-width="2"/>
+            <!-- vertical ref -->
+            <line x1="40" y1="10" x2="40" y2="140" stroke="#aaa" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- angle -->
+            <path d="M 40 40 Q 46 43 44 52" fill="none" stroke="#888" stroke-width="1.5"/>
+            <text x="48" y="48" font-size="9" fill="#888">θ</text>
+            <!-- bob -->
+            <circle cx="60" cy="130" r="10" fill="#1a6b3c" opacity=".7"/>
+            <text x="60" y="133" text-anchor="middle" font-size="8" fill="#fff">m</text>
+            <!-- weight -->
+            <line x1="60" y1="130" x2="60" y2="162" stroke="#c0392b" stroke-width="1.5"/>
+            <text x="64" y="158" font-size="8" fill="#c0392b">mg</text>
+            <!-- tension -->
+            <line x1="60" y1="130" x2="48" y2="75" stroke="#2980b9" stroke-width="1.5"/>
+            <text x="34" y="80" font-size="8" fill="#2980b9">T</text>
+            <!-- tangential component -->
+            <line x1="60" y1="130" x2="72" y2="155" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="74" y="148" font-size="8" fill="#e67e22">mgsinθ</text>
+          </svg>
+          <strong>[Placeholder image]</strong><br/>Simple pendulum: bob of mass m on string of length l, displaced angle θ. Label: O (pivot), l, θ, T (tension along string), mg (weight downward), tangential restoring component mg sinθ perpendicular to string.
+        </div>
+        <div class="note" style="margin-top:10px">
+          The restoring component \(mg\sin\theta\) always points toward the equilibrium position. It is this force that drives the oscillation.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 15 — SIMPLE: DERIVATION & SOLUTION           ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s15">
+  <span class="section-tag">Simple Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--simple)">Derivation of the Equation of Motion</h2>
+    <div class="two-col">
+      <div>
+        <h3>Method: Torque about the pivot</h3>
+        <p>The bob moves along an arc of radius \(l\). Taking torques about the pivot \(O\), with moment of inertia \(I_O = ml^2\) (point mass at distance \(l\)):</p>
+        <div class="step"><span class="step-num">①</span><span>Restoring torque: \(\tau = -mgl\sin\theta\)</span></div>
+        <div class="step"><span class="step-num">②</span><span>Apply \(\tau = I_O\ddot{\theta}\):</span></div>
+        <div class="formula-box simple-box">
+          \[ml^2\,\ddot{\theta} = -mgl\sin\theta\]
+        </div>
+        <div class="step"><span class="step-num">③</span><span>Divide both sides by \(ml^2\):</span></div>
+        <div class="formula-box simple-box result">
+          \[\ddot{\theta} + \frac{g}{l}\sin\theta = 0 \quad \text{(Exact, nonlinear)}\]
+        </div>
+        <div class="note warning">
+          Mass \(m\) cancels completely. The exact equation is nonlinear; no closed-form solution exists.
+        </div>
+
+        <h3 style="margin-top:12px">Small-angle approximation</h3>
+        <p>For \(\theta \lesssim 10°\): \(\sin\theta \approx \theta\). Substituting:</p>
+        <div class="formula-box simple-box result">
+          \[\ddot{\theta} + \frac{g}{l}\,\theta = 0 \quad \text{(Linearised SHM)}\]
+        </div>
+      </div>
+      <div>
+        <h3>Solution</h3>
+        <div class="formula-box simple-box">
+          \[\theta(t) = \theta_m\cos(\omega t + \varphi)\]
+        </div>
+        <div class="formula-box simple-box result">
+          \[\omega = \sqrt{\dfrac{g}{l}} \quad \text{(rad/s)}\]
+        </div>
+        <div class="formula-box simple-box result">
+          \[T = 2\pi\sqrt{\dfrac{l}{g}} \qquad f = \dfrac{1}{2\pi}\sqrt{\dfrac{g}{l}}\]
+        </div>
+
+        <h3 style="margin-top:12px">Remarkable properties</h3>
+        <ul>
+          <li><strong>Independence from mass:</strong> \(T\) depends only on \(l\) and \(g\) — not on \(m\). A heavier bob and a lighter bob on strings of equal length swing identically.</li>
+          <li><strong>Independence from amplitude</strong> (for small angles): period is constant regardless of how wide you swing (within the small-angle limit).</li>
+          <li><strong>Gravity probe:</strong> Measuring \(T\) and \(l\) allows precise determination of \(g\): \(\displaystyle g = \frac{4\pi^2 l}{T^2}\).</li>
+        </ul>
+
+        <div class="note">
+          <strong>Practical example:</strong> For \(l = 1\text{ m}\), \(g = 9.81\text{ m/s}^2\):<br/>
+          \(T = 2\pi\sqrt{1/9.81} \approx 2.006\text{ s}\)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 16 — SIMPLE: EXAMPLES                        ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s16">
+  <span class="section-tag">Simple Pendulum</span>
+  <div class="slide-body">
+    <h2 class="slide-h" style="color:var(--simple)">Real-Life Examples &amp; Applications</h2>
+    <div class="three-col">
+      <div class="card simple">
+        <h3>⏱ Pendulum Clock</h3>
+        <p>Galileo observed that a swinging chandelier keeps remarkably constant time. Huygens (1656) built the first accurate pendulum clock, exploiting the isochronous property \(T = 2\pi\sqrt{l/g}\).</p>
+      </div>
+      <div class="card simple">
+        <h3>🎡 Playground Swing</h3>
+        <p>A child on a swing approximates a simple pendulum. For small amplitudes, the period depends only on the chain length, not the child's weight — verified easily by experiment.</p>
+      </div>
+      <div class="card simple">
+        <h3>🏔 Measuring Local Gravity</h3>
+        <p>Geophysicists use precision pendulums to map variations in \(g\) across Earth's surface, revealing subsurface density variations and prospecting for mineral deposits.</p>
+      </div>
+      <div class="card simple">
+        <h3>🕌 Hanging Lamp</h3>
+        <p>A chandelier or hanging lamp disturbed by a breeze swings as an approximate simple pendulum (valid only for small displacements, since the lamp is extended, not a point mass).</p>
+      </div>
+      <div class="card simple">
+        <h3>🎼 Metronome</h3>
+        <p>An inverted pendulum (rod with a movable upper mass) acts as a tempo keeper. Sliding the mass changes the effective length and thus the period — the musician adjusts tempo by repositioning the weight.</p>
+      </div>
+      <div class="card simple">
+        <h3>⚖️ Foucault Pendulum</h3>
+        <p>A very long, heavy simple pendulum (e.g. 67 m at the Panthéon, Paris) whose swing plane rotates due to Earth's rotation — direct proof that Earth spins.</p>
+      </div>
+    </div>
+    <div class="img-placeholder" style="min-height:70px;margin-top:10px">
+      <strong>[Placeholder image]</strong> &nbsp; A playground swing with a child, superimposed with dashed arc showing the swing path and labelling: string length l, angle θ, restoring component of gravity.
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 17 — SMALL-ANGLE APPROXIMATION               ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s17">
+  <span class="section-tag">Approximations &amp; Limits</span>
+  <div class="slide-body">
+    <h2 class="slide-h">The Small-Angle Approximation &amp; Its Limits</h2>
+    <div class="two-col">
+      <div>
+        <h3>The approximation</h3>
+        <p>For angles measured in <strong>radians</strong>, the Taylor expansion of \(\sin\theta\) is:</p>
+        <div class="formula-box">
+          \[\sin\theta = \theta - \frac{\theta^3}{6} + \frac{\theta^5}{120} - \cdots\]
+        </div>
+        <p>For small \(\theta\), the higher-order terms become negligible:</p>
+        <div class="formula-box result">
+          \[\sin\theta \approx \theta \qquad (\theta \text{ in radians, } \theta \ll 1)\]
+        </div>
+
+        <h3 style="margin-top:12px">Numerical validity</h3>
+        <table class="sym-table" style="font-size:.82rem">
+          <tr><td style="width:70px">\(\theta\) (deg)</td><td>\(\theta\) (rad)</td><td>\(\sin\theta\)</td><td>Error</td></tr>
+          <tr><td>5°</td><td>0.0873</td><td>0.0872</td><td>0.1%</td></tr>
+          <tr><td>10°</td><td>0.1745</td><td>0.1736</td><td>0.5%</td></tr>
+          <tr><td>15°</td><td>0.2618</td><td>0.2588</td><td>1.1%</td></tr>
+          <tr><td>20°</td><td>0.3491</td><td>0.3420</td><td>2.1%</td></tr>
+          <tr><td>30°</td><td>0.5236</td><td>0.5000</td><td>4.7%</td></tr>
+          <tr><td>45°</td><td>0.7854</td><td>0.7071</td><td>10.9%</td></tr>
+        </table>
+        <div class="note" style="margin-top:8px">
+          In Lebanese Grade 12 physics, the approximation is typically considered valid for \(\theta \leq 10°\) (error &lt; 0.5%).
+        </div>
+      </div>
+      <div>
+        <h3>Effect on period</h3>
+        <p>The exact period for a simple pendulum (derived using elliptic integrals) is:</p>
+        <div class="formula-box">
+          \[T_{\text{exact}} = 2\pi\sqrt{\frac{l}{g}}\left(1 + \frac{1}{16}\theta_m^2 + \frac{11}{3072}\theta_m^4 + \cdots\right)\]
+        </div>
+        <p>For \(\theta_m = 10° \approx 0.175\) rad:</p>
+        <div class="formula-box">
+          \[T_{\text{exact}} \approx T_{\text{SHM}} \times 1.0019 \quad \text{(error < 0.2\%)}\]
+        </div>
+
+        <h3 style="margin-top:12px">Physical meaning of the limit</h3>
+        <ul>
+          <li>Beyond ~20°, the restoring force is noticeably <em>weaker</em> than \(-mg\theta\), so the pendulum takes longer to return → period increases.</li>
+          <li>At very large amplitudes (approaching 180°), the motion slows dramatically near the top and the period becomes extremely long.</li>
+          <li>The torsion pendulum is <strong>not affected</strong> by this issue — its restoring torque \(\tau = -C\theta\) is exactly linear (within the elastic range of the wire).</li>
+        </ul>
+
+        <div class="note warning" style="margin-top:10px">
+          <strong>Conclusion:</strong> For compound and simple pendulums, the SHM equations and the period formulas are <em>approximations</em> valid only for small amplitudes. Always state this condition when applying them.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 18 — COMPARISON TABLE                        ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s18">
+  <span class="section-tag">Comparison Summary</span>
+  <div class="slide-body">
+    <h2 class="slide-h">Comparison of the Three Pendulum Types</h2>
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Torsion Pendulum</th>
+          <th>Compound Pendulum</th>
+          <th>Simple Pendulum</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Displacement variable</strong></td>
+          <td>Angular: \(\theta\) (twist about vertical axis)</td>
+          <td>Angular: \(\theta\) (swing about horizontal pivot)</td>
+          <td>Angular: \(\theta\) (swing of string from vertical)</td>
+        </tr>
+        <tr>
+          <td><strong>Restoring effect</strong></td>
+          <td>Elastic torque of twisted wire</td>
+          <td>Gravitational torque due to weight of rigid body</td>
+          <td>Tangential component of bob's weight</td>
+        </tr>
+        <tr>
+          <td><strong>Restoring law</strong></td>
+          <td>\(\tau = -C\theta\) (exact)</td>
+          <td>\(\tau = -mgd\sin\theta\) (exact)</td>
+          <td>\(F_t = -mg\sin\theta\) (exact)</td>
+        </tr>
+        <tr>
+          <td><strong>Governing parameter</strong></td>
+          <td>Torsional constant \(C\), moment of inertia \(I\)</td>
+          <td>Mass \(m\), gravity \(g\), distance \(d\), \(I_O\)</td>
+          <td>String length \(l\), gravity \(g\)</td>
+        </tr>
+        <tr>
+          <td><strong>Exact equation</strong></td>
+          <td>\(\ddot\theta + \frac{C}{I}\theta = 0\)</td>
+          <td>\(\ddot\theta + \frac{mgd}{I_O}\sin\theta = 0\)</td>
+          <td>\(\ddot\theta + \frac{g}{l}\sin\theta = 0\)</td>
+        </tr>
+        <tr>
+          <td><strong>Linearised equation</strong></td>
+          <td>Same as exact (no approximation)</td>
+          <td>\(\ddot\theta + \frac{mgd}{I_O}\theta = 0\)</td>
+          <td>\(\ddot\theta + \frac{g}{l}\theta = 0\)</td>
+        </tr>
+        <tr>
+          <td><strong>Angular frequency \(\omega\)</strong></td>
+          <td>\(\sqrt{C/I}\)</td>
+          <td>\(\sqrt{mgd/I_O}\)</td>
+          <td>\(\sqrt{g/l}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Period \(T\)</strong></td>
+          <td>\(2\pi\sqrt{I/C}\)</td>
+          <td>\(2\pi\sqrt{I_O/mgd}\)</td>
+          <td>\(2\pi\sqrt{l/g}\)</td>
+        </tr>
+        <tr>
+          <td><strong>SHM exact?</strong></td>
+          <td>Yes (always)</td>
+          <td>Only for small \(\theta\)</td>
+          <td>Only for small \(\theta\)</td>
+        </tr>
+        <tr>
+          <td><strong>Example systems</strong></td>
+          <td>Torsion balance, galvanometer, anniversary clock</td>
+          <td>Swinging bar, rigid signboard, door</td>
+          <td>Pendulum clock, swing, Foucault pendulum</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  SLIDE 19 — RECAP & CONCLUSION                      ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="slide-frame" id="s19">
+  <span class="section-tag">Conclusion</span>
+  <div class="slide-body">
+    <h2 class="slide-h">Recap &amp; Key Takeaways</h2>
+    <div class="three-col">
+      <div class="card torsion">
+        <h3 style="color:var(--torsion)">🔩 Torsion Pendulum</h3>
+        <ul style="font-size:.88rem">
+          <li>Oscillates by twisting a wire.</li>
+          <li>Restoring torque exactly linear: \(\tau = -C\theta\).</li>
+          <li>Equation: \(\ddot\theta + \frac{C}{I}\theta = 0\)</li>
+          <li>Period: \(T = 2\pi\sqrt{I/C}\)</li>
+          <li><strong>Exact SHM — no approximation needed.</strong></li>
+          <li>Used in torsion balances, galvanometers, clocks.</li>
+        </ul>
+      </div>
+      <div class="card compound">
+        <h3 style="color:var(--compound)">⚙️ Compound Pendulum</h3>
+        <ul style="font-size:.88rem">
+          <li>Rigid body swinging about a fixed axis.</li>
+          <li>Restoring torque due to gravity: \(\tau = -mgd\sin\theta\).</li>
+          <li>Exact equation is nonlinear.</li>
+          <li>SHM valid for small \(\theta\): \(\ddot\theta + \frac{mgd}{I_O}\theta = 0\)</li>
+          <li>Period: \(T = 2\pi\sqrt{I_O/mgd}\)</li>
+          <li>Examples: pendulum rods, swinging bars, doors.</li>
+        </ul>
+      </div>
+      <div class="card simple">
+        <h3 style="color:var(--simple)">🔵 Simple Pendulum</h3>
+        <ul style="font-size:.88rem">
+          <li>Point mass on a massless string.</li>
+          <li>Restoring force: tangential component \(-mg\sin\theta\).</li>
+          <li>Exact equation is nonlinear.</li>
+          <li>SHM valid for small \(\theta\): \(\ddot\theta + \frac{g}{l}\theta = 0\)</li>
+          <li>Period: \(T = 2\pi\sqrt{l/g}\) — independent of mass!</li>
+          <li>Examples: clocks, swings, Foucault pendulum.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="formula-box result" style="margin-top:14px;font-size:.9rem">
+      <strong>Unifying theme:</strong> All three systems obey \(\ddot\theta + \omega^2\theta = 0\) (under appropriate conditions), with solution \(\theta(t) = \theta_m\cos(\omega t + \varphi)\).
+    </div>
+
+    <div class="two-col" style="gap:16px;margin-top:10px">
+      <div class="note">
+        <strong>For the exam — remember:</strong><br/>
+        Always state the small-angle approximation when applying the SHM solution to simple or compound pendulums. The torsion pendulum is the <em>only</em> one where SHM is exact for all amplitudes (within elastic limits).
+      </div>
+      <div class="note" style="background:#e8f8ef;border-color:#a5d6a7">
+        <strong>Formula quick-reference:</strong><br/>
+        \(T_\text{torsion} = 2\pi\sqrt{I/C}\) &emsp;
+        \(T_\text{compound} = 2\pi\sqrt{I_O/mgd}\) &emsp;
+        \(T_\text{simple} = 2\pi\sqrt{l/g}\)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────────── NAVIGATION ──────────────────── -->
+<div id="nav">
+  <button class="nav-btn" id="prevBtn" onclick="move(-1)" disabled>← Previous</button>
+  <div id="progress"></div>
+  <span id="slide-counter">1 / 19</span>
+  <button class="nav-btn" id="nextBtn" onclick="move(1)">Next →</button>
+</div>
+
+</div><!-- /#deck -->
+
+<script>
+// ── Slide management ──
+const slides = document.querySelectorAll('.slide-frame');
+const total  = slides.length;
+let current  = 0;
+
+function show(n) {
+  slides[current].classList.remove('active');
+  current = Math.max(0, Math.min(n, total - 1));
+  slides[current].classList.add('active');
+  document.getElementById('slide-counter').textContent = (current + 1) + ' / ' + total;
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+  // update dots
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  // scroll content to top on slide change
+  slides[current].querySelector('.slide-body').scrollTop = 0;
+}
+
+function move(dir) { show(current + dir); }
+
+// Build progress dots
+const prog = document.getElementById('progress');
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.title = 'Slide ' + (i + 1);
+  d.addEventListener('click', () => show(i));
+  prog.appendChild(d);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown')  move(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')    move(-1);
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End')  show(total - 1);
+});
+
+// ── KaTeX render ──
+function renderMath() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$',  right: '$$',  display: true},
+      {left: '$',   right: '$',   display: false}
+    ],
+    throwOnError: false,
+    strict: false
+  });
+}
+// If KaTeX auto-render is already loaded synchronously
+if (typeof renderMathInElement !== 'undefined') renderMath();
+</script>
+</body>
+</html>
